@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * YouTube playback preferences.
+ * YouTube playback settings.
  *
  * @package    smarturlplayer_youtube
  * @copyright  2026 Didactika.org
@@ -25,13 +25,61 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
-    foreach (['captions', 'hidecontrols'] as $name) {
-        $setting = new admin_setting_configcheckbox(
-            'smarturlplayer_youtube/' . $name,
-            get_string($name, 'smarturlplayer_youtube'),
-            '',
-            0,
-        );
-        $settings->add($setting);
+    $component = 'smarturlplayer_youtube';
+    $languages = [
+        '' => get_string('languageyoutube', $component),
+        \smarturlplayer_youtube\player::LANGUAGE_OF_VIEWER => get_string('languageviewer', $component),
+    ] + get_string_manager()->get_list_of_languages();
+
+    $settings->add(new admin_setting_configselect(
+        $component . '/domain',
+        get_string('domain', $component),
+        get_string('domain_desc', $component),
+        'private',
+        ['private' => get_string('domainprivate', $component), 'standard' => get_string('domainstandard', $component)],
+    ));
+
+    $checkboxes = [
+        'autoplay' => 0,
+        'mute' => 0,
+        'loop' => 0,
+        'hidecontrols' => 0,
+        'fullscreen' => 1,
+        'disablekeyboard' => 0,
+        'playsinline' => 1,
+        'captions' => 0,
+        'annotations' => 0,
+        'relatedanychannel' => 0,
+        'enablejsapi' => 0,
+    ];
+    foreach ($checkboxes as $name => $default) {
+        $settings->add(new admin_setting_configcheckbox(
+            $component . '/' . $name,
+            get_string($name, $component),
+            get_string($name . '_desc', $component),
+            $default,
+        ));
     }
+
+    $settings->add(new admin_setting_configselect(
+        $component . '/captionslanguage',
+        get_string('captionslanguage', $component),
+        get_string('captionslanguage_desc', $component),
+        '',
+        $languages,
+    ));
+    $settings->add(new admin_setting_configselect(
+        $component . '/interfacelanguage',
+        get_string('interfacelanguage', $component),
+        get_string('interfacelanguage_desc', $component),
+        '',
+        $languages,
+    ));
+    $settings->add(new admin_setting_configselect(
+        $component . '/progresscolor',
+        get_string('progresscolor', $component),
+        get_string('progresscolor_desc', $component),
+        'red',
+        ['red' => get_string('progresscolorred', $component), 'white' => get_string('progresscolorwhite', $component)],
+    ));
 }

@@ -20,32 +20,91 @@ use mod_smarturl\local\url\player as player_contract;
 use mod_smarturl\local\url\resource_target;
 
 /**
- * YouTube player controls for Smart URL.
+ * YouTube player for Smart URL, configured site-wide with the parameters of the YouTube IFrame player.
  *
  * @package    smarturlplayer_youtube
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class player implements player_contract {
+    /** @var string The privacy-enhanced embed host, which sets no cookies until the video plays. */
+    public const HOST_PRIVATE = 'https://www.youtube-nocookie.com';
+
+    /** @var string The standard embed host. */
+    public const HOST_STANDARD = 'https://www.youtube.com';
+
+    /** @var string The value of a language setting that takes the language of the person viewing. */
+    public const LANGUAGE_OF_VIEWER = 'viewer';
+
     /**
-     * Adds playback preferences to the privacy-enhanced embed.
+     * Describes a YouTube link as an embedded player with the site settings.
      *
      * @param string $url Resource URL.
      * @return array|null
      */
     public function describe(string $url): ?array {
-        global $CFG;
         $target = resource_target::youtube($url);
         if (!$target) {
             return null;
         }
-        $embed = new \moodle_url($target['embedurl'], [
-            'playsinline' => 1,
-            'controls' => get_config('smarturlplayer_youtube', 'hidecontrols') ? 0 : 1,
-            'cc_load_policy' => get_config('smarturlplayer_youtube', 'captions') ? 1 : 0,
-            'origin' => (new \moodle_url($CFG->wwwroot))->get_scheme() . '://' . parse_url($CFG->wwwroot, PHP_URL_HOST),
-        ]);
-        $target['embedurl'] = $embed->out(false);
+        $target['embedurl'] = self::embed_url($target['embedurl']);
         return $target;
+    }
+
+    /**
+     * Builds the embed URL of a video with the site settings, keeping the start time of the link.
+     *
+     * @param string $embedurl Embed URL of the video, as Smart URL recognises it.
+     * @return string
+     */
+    public static function embed_url(string $embedurl): string {
+        global $CFG;
+
+        $config = get_config('smarturlplayer_youtube');
+        $path = (string)parse_url($embedurl, PHP_URL_PATH);
+        parse_str((string)parse_url($embedurl, PHP_URL_QUERY), $query);
+        $videoid = basename($path);
+        $host = ($config->domain ?? 'private') === 'standard' ? self::HOST_STANDARD : self::HOST_PRIVATE;
+
+        $params = array_intersect_key($query, ['start' => true]);
+        $params['autoplay'] = empty($config->autoplay) ? 0 : 1;
+        $params['mute'] = empty($config->mute) ? 0 : 1;
+        $params['controls'] = empty($config->hidecontrols) ? 1 : 0;
+        $params['cc_load_policy'] = empty($config->captions) ? 0 : 1;
+        $params['iv_load_policy'] = empty($config->annotations) ? 3 : 1;
+        $params['rel'] = empty($config->relatedanychannel) ? 0 : 1;
+        $params['fs'] = ($config->fullscreen ?? 1) ? 1 : 0;
+        $params['disablekb'] = empty($config->disablekeyboard) ? 0 : 1;
+        $params['playsinline'] = ($config->playsinline ?? 1) ? 1 : 0;
+        if (!empty($config->loop)) {
+            $params['loop'] = 1;
+            $params['playlist'] = $videoid;
+        }
+        if (($config->progresscolor ?? 'red') === 'white') {
+            $params['color'] = 'white';
+        }
+        if ($captionslanguage = self::language($config->captionslanguage ?? '')) {
+            $params['cc_lang_pref'] = $captionslanguage;
+        }
+        if ($interfacelanguage = self::language($config->interfacelanguage ?? '')) {
+            $params['hl'] = $interfacelanguage;
+        }
+        if (!empty($config->enablejsapi)) {
+            $params['enablejsapi'] = 1;
+        }
+        $params['origin'] = parse_url($CFG->wwwroot, PHP_URL_SCHEME) . '://' . parse_url($CFG->wwwroot, PHP_URL_HOST);
+
+        return (new \moodle_url($host . $path, $params))->out(false);
+    }
+
+    /**
+     * The language code a language setting stands for.
+     *
+     * @param string $setting The setting: empty, the language of the viewer, or a language code.
+     * @return string The ISO 639-1 code, or empty when YouTube decides.
+     */
+    private static function language(string $setting): string {
+        $code = $setting === self::LANGUAGE_OF_VIEWER ? current_language() : $setting;
+        return (string)preg_replace('/[^a-z].*$/', '', strtolower($code));
     }
 }
