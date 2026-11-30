@@ -10,8 +10,9 @@ in Moodle 5.3. Use the release that matches the Moodle version, and install Smar
 
 ## Settings
 
-The page is laid out with the design system of Smart URL (sections as cards, the name and what it does next to each
-control, switches and a save bar) when the installed Smart URL has it.
+Moodle draws the page; the styles of Smart URL give it the look of the Didactika design system (each heading opens a
+section, the rows are apart by a line, an on or off setting reads as a switch, and the fields and selects are those of
+the system), with no script over the page.
 
 The settings come in sections: Player, Playback, Controls, Captions and language, and Around the video.
 

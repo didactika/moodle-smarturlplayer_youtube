@@ -27,9 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
     $component = 'smarturlplayer_youtube';
-    // The first heading lays out the page with the design system of Smart URL, when the installed version has it.
-    $heading = class_exists(\mod_smarturl\local\settings_heading::class)
-        ? \mod_smarturl\local\settings_heading::class : admin_setting_heading::class;
     $languages = [
         '' => get_string('languageyoutube', $component),
         \smarturlplayer_youtube\player::LANGUAGE_OF_VIEWER => get_string('languageviewer', $component),
@@ -52,7 +49,7 @@ if ($ADMIN->fulltree) {
         ));
     };
 
-    $settings->add(new $heading($component . '/player', get_string('player', $component), get_string('player_desc', $component)));
+    $settings->add(new admin_setting_heading($component . '/player', get_string('player', $component), get_string('player_desc', $component)));
     $select('domain', 'private', [
         'private' => get_string('domainprivate', $component),
         'standard' => get_string('domainstandard', $component),
