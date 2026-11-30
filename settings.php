@@ -49,7 +49,11 @@ if ($ADMIN->fulltree) {
         ));
     };
 
-    $settings->add(new admin_setting_heading($component . '/player', get_string('player', $component), get_string('player_desc', $component)));
+    $settings->add(new admin_setting_heading(
+        $component . '/player',
+        get_string('player', $component),
+        get_string('player_desc', $component),
+    ));
     $select('domain', 'private', [
         'private' => get_string('domainprivate', $component),
         'standard' => get_string('domainstandard', $component),
