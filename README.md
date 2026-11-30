@@ -44,3 +44,7 @@ The start time of a link (`t=90`, `t=1m30s`, `start=90`) is kept, and `origin` i
 
 Create a Smart URL with a YouTube link (for example `https://youtu.be/dQw4w9WgXcQ?t=30`), change the settings above
 and open the activity: the address of the player frame carries the parameters of the table.
+
+## License
+
+GNU GPL v3 or later. See [LICENSE](LICENSE).
