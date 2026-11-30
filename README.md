@@ -1,5 +1,38 @@
 # Smart URL · YouTube player
 
-Configure the provider to show captions, enable inline playback, and control the visibility of YouTube player controls. Smart URL still provides standard YouTube previews when this extension is absent.
+Plays the YouTube links of Smart URL with the YouTube IFrame player, configured once for the whole site. Smart URL still
+shows a standard YouTube preview when this extension is absent or disabled.
 
-Install this directory at `mod/smarturl/media/player/youtube` in Moodle 4.5 or `public/mod/smarturl/media/player/youtube` in Moodle 5.3. Use the release that matches the Moodle version, and install Smart URL first.
+Install this directory at `mod/smarturl/media/player/youtube` in Moodle 4.5 or `public/mod/smarturl/media/player/youtube`
+in Moodle 5.3. Use the release that matches the Moodle version, and install Smart URL first.
+
+## Settings
+
+*Site administration > Plugins > Activity modules > Smart URL*, then the settings of the YouTube player
+(`/admin/settings.php?section=modsmarturl_smarturlplayer_youtube`).
+
+| Setting | Player parameter | Default |
+|---|---|---|
+| Embed domain | `www.youtube-nocookie.com` or `www.youtube.com` | Privacy-enhanced |
+| Start playing automatically | `autoplay` | Off |
+| Start muted | `mute` | Off |
+| Play in a loop | `loop` and `playlist` | Off |
+| Hide player controls | `controls` | Off |
+| Allow full screen | `fs` | On |
+| Disable keyboard controls | `disablekb` | Off |
+| Play inside the page on mobile devices | `playsinline` | On |
+| Show captions by default | `cc_load_policy` | Off |
+| Show video annotations | `iv_load_policy` | Off |
+| Suggest videos from any channel | `rel` | Off (only the same channel) |
+| Allow control from the page | `enablejsapi` | Off |
+| Captions language | `cc_lang_pref` (a language, or the one of the person viewing) | YouTube decides |
+| Player language | `hl` (a language, or the one of the person viewing) | YouTube decides |
+| Progress bar colour | `color` | Red |
+
+The start time of a link (`t=90`, `t=1m30s`, `start=90`) is kept, and `origin` is always the site, as YouTube asks.
+`modestbranding` and `showinfo` are not offered: YouTube no longer applies them.
+
+## Testing
+
+Create a Smart URL with a YouTube link (for example `https://youtu.be/dQw4w9WgXcQ?t=30`), change the settings above
+and open the activity: the address of the player frame carries the parameters of the table.
