@@ -1,4 +1,6 @@
-# Smart URL · YouTube player
+# YouTube player
+
+A player of [Smart URL](https://github.com/didactika/moodle-mod_smarturl).
 
 Plays the YouTube links of Smart URL with the YouTube IFrame player, configured once for the whole site. Smart URL still
 shows a standard YouTube preview when this extension is absent or disabled.
@@ -7,6 +9,11 @@ Install this directory at `mod/smarturl/media/player/youtube` in Moodle 4.5 or `
 in Moodle 5.3. Use the release that matches the Moodle version, and install Smart URL first.
 
 ## Settings
+
+The page is laid out with the design system of Smart URL (sections as cards, the name and what it does next to each
+control, switches and a save bar) when the installed Smart URL has it.
+
+The settings come in sections: Player, Playback, Controls, Captions and language, and Around the video.
 
 *Site administration > Plugins > Activity modules > Smart URL*, then the settings of the YouTube player
 (`/admin/settings.php?section=modsmarturl_smarturlplayer_youtube`).
