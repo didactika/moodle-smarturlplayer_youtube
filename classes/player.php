@@ -70,7 +70,9 @@ final class player implements player_contract {
         $params['autoplay'] = empty($config->autoplay) ? 0 : 1;
         $params['mute'] = empty($config->mute) ? 0 : 1;
         $params['controls'] = empty($config->hidecontrols) ? 1 : 0;
-        $params['cc_load_policy'] = empty($config->captions) ? 0 : 1;
+        if (!empty($config->captions)) {
+            $params['cc_load_policy'] = 1;
+        }
         $params['iv_load_policy'] = empty($config->annotations) ? 3 : 1;
         $params['rel'] = empty($config->relatedanychannel) ? 0 : 1;
         $params['fs'] = ($config->fullscreen ?? 1) ? 1 : 0;
