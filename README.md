@@ -1,4 +1,4 @@
-# YouTube player
+# Player for YouTube
 
 A player of [Smart URL](https://github.com/didactika/moodle-mod_smarturl).
 
