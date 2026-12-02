@@ -94,6 +94,29 @@ final class player_test extends \advanced_testcase {
     }
 
     /**
+     * The origin names the site with its port, or the player of YouTube would not answer the scripts of the page.
+     */
+    public function test_origin_keeps_the_port(): void {
+        global $CFG;
+        $this->assertSame('http://localhost:8005', player::origin('http://localhost:8005'));
+        $this->assertSame('https://moodle.example.org', player::origin('https://moodle.example.org/lms'));
+        $this->assertSame('https://moodle.example.org:8443', player::origin('https://moodle.example.org:8443/lms/'));
+
+        [, $query] = $this->embed('https://youtu.be/dQw4w9WgXcQ');
+        $this->assertSame(player::origin($CFG->wwwroot), $query['origin']);
+    }
+
+    /**
+     * The frame lends the player the features YouTube embeds it with, so 360° videos and protected videos play.
+     */
+    public function test_asks_for_the_features_of_the_player(): void {
+        $target = (new player())->describe('https://youtu.be/dQw4w9WgXcQ');
+        $this->assertSame(player::FRAME_FEATURES, $target['allow']);
+        $this->assertContains('encrypted-media', $target['allow']);
+        $this->assertContains('gyroscope', $target['allow']);
+    }
+
+    /**
      * A link that is not a YouTube video is left to the other players.
      */
     public function test_ignores_other_links(): void {

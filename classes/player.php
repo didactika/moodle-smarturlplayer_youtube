@@ -33,6 +33,12 @@ final class player implements player_contract {
     /** @var string The standard embed host. */
     public const HOST_STANDARD = 'https://www.youtube.com';
 
+    /** @var string[] The browser features the player needs from the frame that holds it, as YouTube embeds it. */
+    public const FRAME_FEATURES = [
+        'autoplay', 'fullscreen', 'accelerometer', 'clipboard-write', 'encrypted-media', 'gyroscope', 'picture-in-picture',
+        'web-share',
+    ];
+
     /** @var string The value of a language setting that takes the language of the person viewing. */
     public const LANGUAGE_OF_VIEWER = 'viewer';
 
@@ -48,6 +54,7 @@ final class player implements player_contract {
             return null;
         }
         $target['embedurl'] = self::embed_url($target['embedurl']);
+        $target['allow'] = self::FRAME_FEATURES;
         return $target;
     }
 
@@ -94,9 +101,22 @@ final class player implements player_contract {
         if (!empty($config->enablejsapi)) {
             $params['enablejsapi'] = 1;
         }
-        $params['origin'] = parse_url($CFG->wwwroot, PHP_URL_SCHEME) . '://' . parse_url($CFG->wwwroot, PHP_URL_HOST);
+        $params['origin'] = self::origin($CFG->wwwroot);
 
         return (new \moodle_url($host . $path, $params))->out(false);
+    }
+
+    /**
+     * The origin of the site, which the player names as the page allowed to talk to it: scheme, host and, when the site
+     * has one, port.
+     *
+     * @param string $wwwroot The address of the site.
+     * @return string
+     */
+    public static function origin(string $wwwroot): string {
+        $parts = parse_url($wwwroot);
+        $port = isset($parts['port']) ? ':' . $parts['port'] : '';
+        return ($parts['scheme'] ?? 'https') . '://' . ($parts['host'] ?? '') . $port;
     }
 
     /**
