@@ -11,7 +11,7 @@
 [![PHP](https://img.shields.io/badge/PHP-8.1+-777bb4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
 [![License](https://img.shields.io/badge/License-GPL_v3-blue?style=flat-square)](LICENSE)
 
-[Overview](#overview) • [Installation](#installation) • [Usage](#usage) • [Configuration](#configuration) • [Control from the page](#control-from-the-page) • [Development](#development) • [Troubleshooting](#troubleshooting)
+[Overview](#overview) • [Installation](#installation) • [Usage](#usage) • [Configuration](#configuration) • [Scripts of the site](#scripts-of-the-site) • [Development](#development) • [Troubleshooting](#troubleshooting)
 
 </div>
 
@@ -24,7 +24,7 @@ Player for YouTube (**smarturlplayer_youtube**) is a player extension of [Smart 
 - **Privacy-enhanced by default**: videos are embedded from `youtube-nocookie.com`, which stores no cookies until the video plays.
 - **Every option of the player, once for the site**: autoplay, mute, loop, controls, full screen, keyboard, inline playback on mobile, captions and their language, the language of the player, annotations, related videos and the colour of the progress bar.
 - **The features of the player**: the frame lends the player what YouTube embeds it with, so 360° videos follow the device and protected videos play.
-- **Control from the page**: scripts of the site can drive the player through the YouTube IFrame API.
+- **Scripts of the site**: they can drive the player through the YouTube IFrame API.
 
 ## Installation
 
@@ -73,7 +73,7 @@ With the viewer layout **Automatic** or **Embedded**, the video plays inside the
 | Section | Setting | Player parameter | Default |
 |---|---|---|---|
 | Player | Embed domain | `www.youtube-nocookie.com` or `www.youtube.com` | Privacy-enhanced |
-| | Allow control from the page | `enablejsapi` | Off |
+| | Let the scripts of the site drive the player | `enablejsapi` | Off |
 | Playback | Start playing automatically | `autoplay` | Off |
 | | Start muted | `mute` | Off |
 | | Play in a loop | `loop` and `playlist` | Off |
@@ -93,9 +93,9 @@ With the viewer layout **Automatic** or **Embedded**, the video plays inside the
 > [!TIP]
 > Browsers usually block a video that starts playing with sound. Turn on **Start muted** together with **Start playing automatically**.
 
-## Control from the page
+## Scripts of the site
 
-With **Allow control from the page** on, the player accepts the messages of the [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference) from the site. The address of the player always names the site as its `origin`, with its port when it has one, so YouTube answers only the pages of the site.
+With **Let the scripts of the site drive the player** on, the player accepts the messages of the [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference) from the site. The address of the player always names the site as its `origin`, with its port when it has one, so YouTube answers only the pages of the site. It changes nothing of what the player shows: its controls are shown or hidden with **Hide player controls**, and where YouTube places them is up to YouTube.
 
 ### Privacy
 
@@ -123,7 +123,7 @@ Pull requests to `main` and `MOODLE_*_STABLE` run `moodle-plugin-ci` against eve
 | A YouTube link shows as a plain link | The link is not one of the [forms recognised](#usage), for example a channel or a playlist without a video. |
 | The video does not start on its own | The browser blocked autoplay with sound. Turn on **Start muted**. |
 | The captions do not show | The video has no captions in that language, or **Show captions by default** is off and the person turned them off on YouTube. |
-| Scripts of the page get no answer from the player | **Allow control from the page** is off, or the scripts run on another site than the one in `$CFG->wwwroot`. |
+| Scripts of the page get no answer from the player | **Let the scripts of the site drive the player** is off, or the scripts run on another site than the one in `$CFG->wwwroot`. |
 | YouTube says the video cannot be played here | Its owner does not allow it to be embedded on other sites. |
 
 ## Getting help
