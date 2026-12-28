@@ -1,0 +1,25 @@
+{
+  "name": "appearance",
+  "path": "/course/view.php?name=YT-ANIM&lang={lang}",
+  "actions": [
+    { "action": "waitForIdle" },
+    { "action": "click", "selector": "input[name=setmode]" },
+    { "action": "waitFor", "selector": "body.editing" },
+    { "action": "waitForIdle" },
+    { "action": "click", "selector": "#section-1 [data-action=open-chooser] >> visible=true >> nth=-1" },
+    { "action": "click", "selector": ".modal.show [data-internal=smarturl] a[data-action=add-chooser-option] >> visible=true" },
+    { "action": "waitFor", "selector": "#id_externalurl" },
+    { "action": "dismissTours" },
+    { "action": "fill", "selector": "#id_name", "value": "Big Buck Bunny" },
+    { "action": "fill", "selector": "#id_externalurl", "value": "https://youtu.be/aqz-KE-bpKQ?t=30" },
+    { "action": "click", "selector": "#id_appearancehdr a[data-toggle=collapse] >> nth=0" },
+    { "action": "waitFor", "selector": "#id_smu_poster" },
+    { "action": "waitForIdle" }
+  ],
+  "crop": ["#fitem_id_smu_viewer", "#fitem_id_smu_poster"],
+  "padding": { "top": 48, "right": 16, "bottom": 16, "left": 16 },
+  "callouts": [
+    { "selector": "#id_smu_viewer", "side": "left" },
+    { "selector": "#id_smu_poster", "side": "left" }
+  ]
+}

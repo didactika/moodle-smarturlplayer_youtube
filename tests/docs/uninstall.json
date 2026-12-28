@@ -1,0 +1,11 @@
+{
+  "name": "uninstall",
+  "session": { "username": "ytadmin", "passwordEnv": "DOCS_PASSWORD" },
+  "path": "/admin/plugins.php?lang={lang}",
+  "viewport": { "width": 920, "height": 800 },
+  "crop": ["tr.name-smarturlplayer_youtube td >> nth=0", "tr.name-smarturlplayer_youtube a[href*=\"uninstall=\"]"],
+  "padding": 4,
+  "callouts": [
+    { "selector": "tr.name-smarturlplayer_youtube a[href*=\"uninstall=\"]" }
+  ]
+}
