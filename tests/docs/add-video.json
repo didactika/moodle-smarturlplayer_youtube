@@ -1,0 +1,22 @@
+{
+  "name": "add-video",
+  "path": "/course/view.php?name=YT-ANIM&lang={lang}",
+  "actions": [
+    { "action": "waitForIdle" },
+    { "action": "click", "selector": "input[name=setmode]" },
+    { "action": "waitFor", "selector": "body.editing" },
+    { "action": "waitForIdle" },
+    { "action": "click", "selector": "#section-1 [data-action=open-chooser] >> visible=true >> nth=-1" },
+    { "action": "click", "selector": ".modal.show [data-internal=smarturl] a[data-action=add-chooser-option] >> visible=true" },
+    { "action": "waitFor", "selector": "#id_externalurl" },
+    { "action": "dismissTours" },
+    { "action": "fill", "selector": "#id_name", "value": "Big Buck Bunny" },
+    { "action": "fill", "selector": "#id_externalurl", "value": "https://youtu.be/aqz-KE-bpKQ?t=30" },
+    { "action": "waitForIdle" }
+  ],
+  "crop": ["#page-header", "#fitem_id_name", "#fitem_id_externalurl"],
+  "callouts": [
+    { "selector": "#id_name", "side": "left" },
+    { "selector": "#id_externalurl", "side": "left" }
+  ]
+}

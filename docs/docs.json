@@ -1,0 +1,20 @@
+{
+  "kind": "plugin",
+  "slug": "smarturlplayer-youtube",
+  "title": { "en": "Player for YouTube", "es": "Reproductor para YouTube" },
+  "summary": {
+    "en": "Play the YouTube links of Smart URL in a YouTube player that the site sets up once for every video.",
+    "es": "Reproduzca los enlaces de YouTube de Smart URL en un reproductor de YouTube que el sitio configura una sola vez para todos los vídeos."
+  },
+  "directory": { "published": false, "url": null },
+  "standard": {
+    "actors": ["teachers", "administrators", "developers"],
+    "skip": {
+      "getting-started/first-steps": "The first result is the task of the guide for teachers, Add a YouTube video.",
+      "reference/permissions": "The extension declares no capabilities.",
+      "technical": "A subplugin with no logic of its own to explain: it builds one embed address from its settings."
+    },
+    "brand": "didactika",
+    "languages": ["en", "es"]
+  }
+}

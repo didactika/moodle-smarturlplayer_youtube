@@ -1,0 +1,15 @@
+{
+  "name": "autoplay-settings",
+  "session": { "username": "ytadmin", "passwordEnv": "DOCS_PASSWORD" },
+  "path": "/admin/settings.php?section=modsmarturl_smarturlplayer_youtube&lang={lang}",
+  "actions": [
+    { "action": "click", "selector": "#id_s_smarturlplayer_youtube_autoplay" },
+    { "action": "click", "selector": "#id_s_smarturlplayer_youtube_mute" }
+  ],
+  "crop": ["#admin-autoplay", "#admin-mute"],
+  "padding": { "top": 0, "right": 16, "bottom": 16, "left": 16 },
+  "callouts": [
+    { "selector": "#id_s_smarturlplayer_youtube_autoplay", "side": "left" },
+    { "selector": "#id_s_smarturlplayer_youtube_mute", "side": "left" }
+  ]
+}

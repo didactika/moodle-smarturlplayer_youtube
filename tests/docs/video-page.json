@@ -1,0 +1,13 @@
+{
+  "name": "video-page",
+  "session": { "username": "ytstudent", "passwordEnv": "DOCS_PASSWORD" },
+  "path": "/course/view.php?name=YT-ANIM&lang={lang}",
+  "actions": [
+    { "action": "click", "selector": "#section-1 a.aalink:has-text(\"Big Buck Bunny\")" },
+    { "action": "waitFor", "selector": "[data-region=player] iframe" },
+    { "action": "waitForIdle" },
+    { "action": "pause", "ms": 5000 }
+  ],
+  "hide": ["[data-region=footer-container-popover]"],
+  "crop": ["#page-header", "[data-region=player]"]
+}

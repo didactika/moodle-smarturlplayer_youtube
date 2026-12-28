@@ -1,0 +1,9 @@
+{
+  "name": "course-card",
+  "session": { "username": "ytstudent", "passwordEnv": "DOCS_PASSWORD" },
+  "path": "/course/view.php?name=YT-ANIM&lang={lang}",
+  "actions": [
+    { "action": "waitForIdle" }
+  ],
+  "crop": "#section-1"
+}

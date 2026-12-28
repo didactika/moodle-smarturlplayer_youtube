@@ -1,0 +1,10 @@
+{
+  "name": "extensions",
+  "session": { "username": "ytadmin", "passwordEnv": "DOCS_PASSWORD" },
+  "path": "/mod/smarturl/plugins.php?lang={lang}",
+  "crop": ["#page-header", "#region-main"],
+  "callouts": [
+    { "selector": "#region-main tr:has-text(\"smarturlplayer_youtube\") .form-switch, #region-main tr:has-text(\"smarturlplayer_youtube\") input[type=checkbox], #region-main tr:has-text(\"smarturlplayer_youtube\") button >> nth=0" },
+    { "selector": "#region-main a[href*=\"smarturlplayer_youtube\"]", "side": "right" }
+  ]
+}

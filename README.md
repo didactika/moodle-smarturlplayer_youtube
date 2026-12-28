@@ -68,7 +68,7 @@ With the viewer layout **Automatic** or **Embedded**, the video plays inside the
 
 ## Configuration
 
-**Site administration → Plugins → Activity modules → Smart URL → Player for YouTube** (`/admin/settings.php?section=modsmarturl_smarturlplayer_youtube`). The settings come in five sections.
+**Site administration → Plugins → Activity modules → Smart URL → Extensions**, then the settings button of **Player for YouTube** (`/admin/settings.php?section=modsmarturl_smarturlplayer_youtube`). The settings come in five sections.
 
 | Section | Setting | Player parameter | Default |
 |---|---|---|---|
@@ -113,7 +113,7 @@ vendor/bin/behat --config /path/to/behatdata/behatrun/behat/behat.yml --tags=@sm
 
 PHPUnit covers the embed address every setting builds, the origin of the site and the features the frame lends; Behat opens an activity in a browser and checks the player the site configures.
 
-Pull requests to `main` and `MOODLE_*_STABLE` run `moodle-plugin-ci` against every Moodle version in `$plugin->supported`, inside the matching line of Smart URL. A release is published when `$plugin->release` has its section in [CHANGELOG.md](CHANGELOG.md).
+Pull requests to `main` and `MOODLE_*_STABLE` run `moodle-plugin-ci` against the lowest and the highest Moodle version in `$plugin->supported`, inside the matching line of Smart URL. A release is published when `$plugin->release` has its section in [CHANGELOG.md](CHANGELOG.md).
 
 ## Troubleshooting
 
