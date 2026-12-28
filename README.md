@@ -66,7 +66,7 @@ With the viewer layout **Automatic** or **Embedded**, the video plays inside the
 
 ## Configuration
 
-**Site administration → Plugins → Activity modules → Smart URL → Player for YouTube** (`/admin/settings.php?section=modsmarturl_smarturlplayer_youtube`). The settings come in five sections.
+**Site administration → Plugins → Activity modules → Smart URL → Extensions**, then the settings button of **Player for YouTube** (`/admin/settings.php?section=modsmarturl_smarturlplayer_youtube`). The settings come in five sections.
 
 | Section | Setting | Player parameter | Default |
 |---|---|---|---|
